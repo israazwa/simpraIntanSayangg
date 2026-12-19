@@ -32,6 +32,7 @@ use App\Livewire\Siswa\Evaluasi;
 use App\Livewire\Superadmin\Users;
 use App\Livewire\Siswa\Vr;
 use App\Livewire\Superadmin\ChatLogs;
+use App\Livewire\Siswa\TanyaChatbot;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -81,6 +82,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/select-class', SiswaSelectClass::class)->name('siswa.select-class');
 
         Route::middleware([EnsureSiswaClassIsSelected::class])->group(function () {
+            Route::get('/siswa/tanya-chatbot', TanyaChatbot::class)->name('siswa.tanya-chatbot');
             Route::get('/dashboard', SiswaDashboard::class)->name('siswa.dashboard');
             Route::get('/materi', Materi::class)->name('siswa.materi');
             Route::get('/siswa/quiz/{quiz}', KerjakanQuiz::class)->name('siswa.quiz.take');

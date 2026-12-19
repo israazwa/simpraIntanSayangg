@@ -74,10 +74,32 @@ class KerjakanQuiz extends Component
             return redirect()->route('siswa.materi');
         }
 
-        // Ambil soal beserta relasi options secara eksplisit sekali di mount
-        $this->questions = Question::with('options')
+        // Ambil semua soal beserta relasi options secara eksplisit sekali di mount
+        $allQuestions = Question::with('options')
             ->where('quiz_id', $this->quiz->id)
             ->get();
+
+        // Cek apakah attempt ini sudah memiliki urutan soal acak yang tersimpan
+        $savedArrayAnswers = $this->attempt->user_answers ?? [];
+        $questionOrder = $savedArrayAnswers['question_order'] ?? null;
+
+        if (!empty($questionOrder) && is_array($questionOrder)) {
+            // Jika halaman di-refresh, pertahankan urutan soal sesuai sesi attempt ini
+            $this->questions = $allQuestions
+                ->sortBy(function ($q) use ($questionOrder) {
+                    $pos = array_search($q->id, $questionOrder);
+                    return $pos === false ? PHP_INT_MAX : $pos;
+                })
+                ->values();
+        } else {
+            // Jika attempt baru, acak urutan soal dan simpan ID-nya ke user_answers
+            $this->questions = $allQuestions->shuffle()->values();
+
+            $savedArrayAnswers['question_order'] = $this->questions->pluck('id')->toArray();
+            $this->attempt->update([
+                'user_answers' => $savedArrayAnswers,
+            ]);
+        }
 
         $totalAllowedSeconds = (int) $this->quiz->duration_minutes * 60;
         $elapsedSeconds = $this->attempt->created_at->diffInSeconds(now());
@@ -93,7 +115,6 @@ class KerjakanQuiz extends Component
             $this->answers[$ans->question_id] = $ans->answer_text;
         }
 
-        $savedArrayAnswers = $this->attempt->user_answers ?? [];
         if (isset($savedArrayAnswers['doubtful'])) {
             $this->doubtful = $savedArrayAnswers['doubtful'];
             $this->dispatch('sync-navigation');

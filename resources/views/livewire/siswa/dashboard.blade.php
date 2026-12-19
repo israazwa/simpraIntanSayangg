@@ -48,7 +48,7 @@
                         {{ $recommendationText }}
                     </p>
                     <div class="flex items-center gap-2">
-                        <a href="{{ $recommendedUrl ?? route('siswa.materi') }}" wire:navigate class="px-4 py-2 bg-[#3B5BDB] hover:bg-[#304FC9] text-white font-bold text-xs rounded-xl transition cursor-pointer">
+                        <a href="{{ route('siswa.materi') }}" wire:navigate class="px-4 py-2 bg-[#3B5BDB] hover:bg-[#304FC9] text-white font-bold text-xs rounded-xl transition cursor-pointer">
                             Mulai Belajar
                         </a>
                         <button type="button" wire:click="toggleDetailModal" class="px-4 py-2 bg-white border border-[#D9E2F2] text-[#8B5CF6] font-bold text-xs rounded-xl hover:bg-gray-50 transition cursor-pointer">
@@ -99,7 +99,7 @@
                 </div>
             </a>
 
-            <a href="{{ url('/siswa/vr-learning') }}" wire:navigate class="group bg-white p-5 rounded-2xl border border-[#D9E2F2] hover:border-[#3B5BDB] shadow-sm transition flex items-center gap-4">
+            <a href="{{ url('/siswa/vr') }}" wire:navigate class="group bg-white p-5 rounded-2xl border border-[#D9E2F2] hover:border-[#3B5BDB] shadow-sm transition flex items-center gap-4">
                 <div class="w-10 h-10 rounded-xl bg-[#E0EAFF] text-[#3B5BDB] flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-3h-4l-2 3H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg>
                 </div>

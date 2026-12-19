@@ -7,10 +7,13 @@
     </div>
 
     <div>
-        <button type="button" 
-                wire:click="$dispatch('open-ai-tester')" 
-                class="px-5 py-2 border border-[#EC4899] text-[#EC4899] hover:bg-pink-50 font-bold text-xs rounded-2xl transition cursor-pointer inline-flex items-center justify-center">
+        <a href="{{ route('siswa.tanya-chatbot', [
+                'type' => $contextType ?? 'quiz',
+                'id' => $contextId ?? null,
+                'prompt' => 'Tolong jelaskan maksud dari umpan balik ini dan bagaimana cara memperbaikinya: ' . $umpanBalik,
+           ]) }}"
+           class="px-5 py-2 border border-[#EC4899] text-[#EC4899] hover:bg-pink-50 font-bold text-xs rounded-2xl transition cursor-pointer inline-flex items-center justify-center">
             Tanya Chatbot
-        </button>
+        </a>
     </div>
 </div>

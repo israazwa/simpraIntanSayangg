@@ -89,21 +89,7 @@ class Qrscandashboard extends Component
         $this->scannedStudent = $student;
         $this->student_id = $student->id;
 
-        if ($activeClassId) {
-            $existingEval = PracticalEvaluation::where('user_id', $student->id)
-                ->where('class_id', $activeClassId)
-                ->first();
-
-            if ($existingEval) {
-                $this->title = $existingEval->title ?? '';
-                $this->description = $existingEval->description ?? '';
-                $this->score = $existingEval->score ?? 0;
-                $this->passing_score = $existingEval->passing_score ?? 75;
-                $this->strengths = $existingEval->strengths ?? '';
-                $this->weaknesses = $existingEval->weaknesses ?? '';
-                $this->feedback = $existingEval->feedback ?? '';
-            }
-        }
+        // Form dibiarkan kosong agar setiap penilaian QR menjadi record baru (track record)
     }
 
     public function saveStudentEvaluation()
@@ -121,27 +107,24 @@ class Qrscandashboard extends Component
         $activeClass = $activeClassId ? Classes::find($activeClassId) : null;
         $isPassed = $this->score >= $this->passing_score;
 
-        PracticalEvaluation::updateOrCreate(
-            [
-                'user_id' => $this->student_id,
-                'class_id' => $activeClassId,
-            ],
-            [
-                'dosen_id' => Auth::id(),
-                'university_id' => $activeClass->university_id ?? null,
-                'title' => $this->title,
-                'description' => $this->description,
-                'evaluated_at' => now(),
-                'score' => $this->score,
-                'is_passed' => $isPassed,
-                'strengths' => $this->strengths,
-                'weaknesses' => $this->weaknesses,
-                'feedback' => $this->feedback,
-            ]
-        );
+        PracticalEvaluation::create([
+            'user_id' => $this->student_id,
+            'class_id' => $activeClassId,
+            'dosen_id' => Auth::id(),
+            'university_id' => $activeClass->university_id ?? null,
+            'title' => $this->title,
+            'description' => $this->description,
+            'evaluated_at' => now(),
+            'score' => $this->score,
+            'is_passed' => $isPassed,
+            'strengths' => $this->strengths,
+            'weaknesses' => $this->weaknesses,
+            'feedback' => $this->feedback,
+        ]);
 
         $studentName = $this->scannedStudent ? $this->scannedStudent->name : 'Mahasiswa';
-        $this->scanSuccess = "Penilaian praktik berhasil disimpan untuk {$studentName}!";
+        $this->scanSuccess = "Penilaian praktik baru berhasil dicatat untuk {$studentName}!";
+        $this->dispatch('refreshTrendPerforma');
         $this->resetScan();
     }
 

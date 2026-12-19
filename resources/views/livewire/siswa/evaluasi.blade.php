@@ -19,7 +19,7 @@
     </div>
 
     <!-- Baris Bawah: Rekomendasi Latihan Berikutnya -->
-    <div>
+    {{-- <div>
         <livewire:siswa.components.evaluasi-rekomendasi />
-    </div>
+    </div> --}}
 </div>
